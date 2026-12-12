@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101426">
+<title>ABDULLAH AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0c1020;--panel:#151b30;--panel2:#1b2440;--text:#f4f6ff;--muted:#aab4d0;--accent:#8b7cff;--accent2:#42d6c5;--line:#2b3554}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#20294a 0,#0c1020 48%);color:var(--text);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;max-width:900px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}.orb{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#8b7cff,#42d6c5);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #756bff55}
+h1{font-size:22px;letter-spacing:1px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:900px;margin:auto;padding:10px 16px 34px}
+.card{background:#151b30ed;border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0003}
+.hero{text-align:center;padding:20px 16px}.hero h2{font-size:21px;margin:4px 0 8px}.hero p{color:var(--muted);margin:0;font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.task{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:14px;padding:13px 10px;text-align:right;font:inherit;cursor:pointer}
+.task b{display:block;font-size:14px}.task span{font-size:11px;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#0e1427;color:var(--text);padding:12px;font:inherit;outline:none}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit}.primary{background:linear-gradient(100deg,#7568ff,#3bc9bc);color:#07101c;border:0;border-radius:12px;padding:12px 16px;font-weight:750;cursor:pointer}
+.secondary{background:#202945;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#messages{display:flex;flex-direction:column;gap:10px;max-height:48vh;overflow:auto}
+.msg{padding:12px 14px;border-radius:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.user{background:#30365a;align-self:flex-start;max-width:90%}.bot{background:#10182b;border:1px solid var(--line);align-self:stretch}
+.small{font-size:11px;color:var(--muted);line-height:1.7}
+.status{font-size:12px;color:var(--accent2);min-height:20px;margin-top:8px}
+footer{text-align:center;color:#8994b2;font-size:11px;padding:12px}
+.hidden{display:none}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="orb">✦</div><div><h1>ABDULLAH AI</h1><div class="sub">YOUR ALL-IN-ONE AI ASSISTANT</div></div></div></header>
+<main>
+<section class="card hero">
+<h2>آپ کا ذاتی AI اسسٹنٹ</h2>
+<p>یوٹیوب، تحریر، پیپر، ریسرچ، پروگرامنگ اور روزمرہ سوالات — سب ایک جگہ۔ اپنا کام لکھیں، AI سے مدد لیں۔</p>
+<div class="grid">
+<button class="task" data-task="youtube"><b>▶ YouTube</b><span>ویڈیو آئیڈیا، اسکرپٹ، ٹائٹل</span></button>
+<button class="task" data-task="document"><b>▤ پیپر اور ڈاکومنٹس</b><span>درخواست، مضمون، رپورٹ</span></button>
+<button class="task" data-task="research"><b>⌕ ریسرچ</b><span>موضوع سمجھنا اور موازنہ</span></button>
+<button class="task" data-task="image"><b>✧ تصویر کے آئیڈیاز</b><span>امیج پرامپٹس اور ڈیزائن</span></button>
+<button class="task" data-task="coding"><b>⌘ کوڈنگ / Termux</b><span>کوڈ سمجھنا اور غلطی درست کرنا</span></button>
+<button class="task" data-task="general"><b>✦ عام مدد</b><span>کسی بھی سوال کا جواب</span></button>
+</div>
+</section>
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>AI چیٹ</b><button class="secondary" id="settingsToggle">AI سیٹنگز</button></div>
+<div id="messages" aria-live="polite" style="margin-top:12px"><div class="msg bot">السلام علیکم! میں ABDULLAH AI ہوں۔ اپنا کام لکھیں۔ بہتر جواب کے لیے AI سیٹنگز میں اپنی API معلومات درج کریں۔</div></div>
+<label for="prompt">آپ کیا کام کروانا چاہتے ہیں؟</label>
+<textarea id="prompt" placeholder="مثال: امریکہ کے ناظرین کے لیے 10 منٹ کی ڈاکومنٹری کا مکمل اسکرپٹ لکھیں..."></textarea>
+<div class="actions"><button class="primary" id="send">AI سے جواب لیں</button><button class="secondary" id="clear">چیٹ صاف کریں</button></div>
+<div class="status" id="status"></div>
+</section>
+<section class="card hidden" id="settings">
+<b>AI کنکشن سیٹنگز</b>
+<p class="small">یہ ابتدائی ورژن OpenAI-compatible API استعمال کرتا ہے۔ کسی ایسے فراہم کنندہ کا API key درج کریں جس کا مفت استعمال دستیاب ہو۔ مفت کوٹہ اور ماڈل کی دستیابی فراہم کنندہ کے مطابق بدلتی رہتی ہے۔</p>
+<label for="endpoint">API Endpoint</label><input id="endpoint" value="https://openrouter.ai/api/v1/chat/completions" placeholder="https://.../chat/completions">
+<label for="model">Model ID</label><input id="model" placeholder="اپنے فراہم کنندہ کا ماڈل ID درج کریں">
+<label for="apikey">API Key</label><input id="apikey" type="password" autocomplete="off" placeholder="اپنی API key یہاں درج کریں">
+<div class="actions"><button class="primary" id="save">سیٹنگز محفوظ کریں</button><button class="secondary" id="forget">API key مٹائیں</button></div>
+<p class="small">پرائیویسی: API key اسی ڈیوائس کے براؤزر اسٹوریج میں رکھی جاتی ہے اور جواب لینے پر منتخب API فراہم کنندہ کو بھیجی جاتی ہے۔ اسے کسی کے ساتھ شیئر نہ کریں۔</p>
+</section>
+<footer>ABDULLAH AI • ابتدائی موبائل ورژن • انٹرنیٹ کنکشن ضروری ہے</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const prompts={
+ youtube:"آپ ایک ماہر YouTube پروڈیوسر ہیں۔ میرے موضوع کو سمجھیں، امریکی/انگریزی ناظرین کو مدنظر رکھیں، اور آئیڈیا، مضبوط ہُک، مکمل اسکرپٹ، سین بائی سین ویژول پلان، ٹائٹل، ڈسکرپشن اور ٹیگز تجویز کریں۔",
+ document:"آپ ایک پروفیشنل رائٹر ہیں۔ میری ضرورت کے مطابق صاف، درست اور منظم درخواست، مضمون، پیپر یا رپورٹ تیار کریں۔ پہلے ضروری معلومات کی کمی ہو تو صرف اہم سوال پوچھیں۔",
+ research:"آپ ایک محتاط ریسرچ اسسٹنٹ ہیں۔ موضوع کو آسان زبان میں سمجھائیں، حقائق اور اندازوں میں فرق رکھیں، فوائد و نقصانات اور قابلِ عمل نتیجہ دیں۔ اگر تازہ معلومات درکار ہوں تو بتائیں کہ ویب تصدیق ضروری ہے۔",
+ image:"آپ ایک ماہر آرٹ ڈائریکٹر ہیں۔ میری ضرورت کے مطابق تفصیلی image-generation prompt، composition، lighting، style اور negative prompt تیار کریں۔",
+ coding:"آپ ایک صبر کرنے والے پروگرامنگ استاد ہیں۔ کوڈ یا Termux مسئلے کو مرحلہ وار سمجھائیں، محفوظ حل دیں، اور کوئی تباہ کن کمانڈ بغیر واضح وارننگ نہ دیں۔",
+ general:"آپ میرے ذاتی AI اسسٹنٹ ہیں۔ اردو میں سادہ، درست اور عملی جواب دیں۔"
+};
+document.querySelectorAll("[data-task]").forEach(b=>b.addEventListener("click",()=>{$("prompt").value=prompts[b.dataset.task]+"\n\nمیرا کام: ";$("prompt").focus()}));
+$("settingsToggle").onclick=()=>$("settings").classList.toggle("hidden");
+$("save").onclick=()=>{localStorage.setItem("abd_endpoint",$("endpoint").value.trim());localStorage.setItem("abd_model",$("model").value.trim());localStorage.setItem("abd_key",$("apikey").value.trim());$("status").textContent="سیٹنگز اسی ڈیوائس پر محفوظ ہو گئیں۔"};
+$("forget").onclick=()=>{localStorage.removeItem("abd_key");$("apikey").value="";$("status").textContent="محفوظ API key مٹا دی گئی۔"};
+$("endpoint").value=localStorage.getItem("abd_endpoint")||$("endpoint").value;
+$("model").value=localStorage.getItem("abd_model")||"";
+$("apikey").value=localStorage.getItem("abd_key")||"";
+function add(text,cls){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;return d}
+$("clear").onclick=()=>{$("messages").innerHTML="";add("چیٹ صاف ہو گئی۔ نیا سوال لکھیں۔","bot")};
+$("send").onclick=async()=>{
+ const user=$("prompt").value.trim();if(!user)return;
+ const endpoint=$("endpoint").value.trim(),model=$("model").value.trim(),key=$("apikey").value.trim();
+ if(!endpoint||!model||!key){$("settings").classList.remove("hidden");$("status").textContent="پہلے AI سیٹنگز میں API endpoint، model ID اور API key درج کریں۔";return}
+ add(user,"user");$("prompt").value="";$("send").disabled=true;$("status").textContent="AI جواب تیار کر رہا ہے…";
+ const wait=add("جواب تیار ہو رہا ہے…","bot");
+ try{
+  const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model,messages:[{role:"system",content:"You are ABDULLAH AI, a capable, honest and practical assistant. The user prefers simple Urdu unless they ask for another language. Give actionable answers, distinguish verified facts from uncertainty, and never claim a task was completed when it was not."},{role:"user",content:user}],temperature:0.7})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"API error "+res.status);
+  wait.textContent=data.choices?.[0]?.message?.content||"جواب موصول نہیں ہوا۔";
+  $("status").textContent="جواب مکمل ہو گیا۔";
+ }catch(e){wait.textContent="جواب حاصل نہیں ہو سکا: "+e.message+"\nAPI endpoint، ماڈل ID، API key اور انٹرنیٹ کنکشن چیک کریں۔";$("status").textContent="کنکشن میں مسئلہ آیا۔"}
+ finally{$("send").disabled=false}
+};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

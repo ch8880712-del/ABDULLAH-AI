@@ -1,0 +1,9 @@
+{
+  "name": "ABDULLAH AI",
+  "short_name": "ABDULLAH AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1020",
+  "theme_color": "#101426",
+  "description": "Your all-in-one AI assistant"
+}
